@@ -1,1 +1,101 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohsan AI Trading Signals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f5f7ff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b40}
+.logo{font-size:21px;font-weight:bold;color:#40e0b0}
+nav a{color:#c6cede;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:55px 15px 35px}
+.hero h1{font-size:36px;margin:10px}
+.hero p{color:#9ba9bf}
+.tag{color:#40e0b0;font-size:12px;letter-spacing:2px}
+.container{max-width:1050px;margin:auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#111b2c;border:1px solid #24334b;border-radius:13px;padding:22px}
+.card h3{color:#9ba9bf;font-size:13px;font-weight:normal}
+.value{font-size:25px;font-weight:bold;margin-top:12px}
+.green{color:#40e0a0}.red{color:#ff657c}.yellow{color:#ffcf60}
+.section-title{margin:35px 0 15px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:15px;border-bottom:1px solid #26334a;font-size:13px}
+th{color:#91a3bd}
+.notice{margin-top:20px;padding:15px;background:#302719;border:1px solid #69532c;border-radius:10px;color:#ffd88a;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:30px;color:#8290a7;font-size:12px}
+button{background:#40e0b0;color:#07131a;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+@media(max-width:600px){header{padding:18px;flex-wrap:wrap;gap:12px}nav a{margin-left:8px}.hero h1{font-size:27px}th,td{padding:10px 5px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MOHSAN AI</div>
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#signals">Signals</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">SMART TRADING TECHNOLOGY</div>
+<h1>AI Trading Signals</h1>
+<p>Market analysis dashboard for smarter trading decisions.</p>
+<button onclick="document.getElementById('signals').scrollIntoView({behavior:'smooth'})">View Signals</button>
+</section>
+
+<main class="container" id="dashboard">
+<div class="grid">
+<div class="card">
+<h3>PLATFORM STATUS</h3>
+<div class="value yellow">DEMO MODE</div>
+</div>
+<div class="card">
+<h3>MARKET</h3>
+<div class="value">BTC / USDT</div>
+</div>
+<div class="card">
+<h3>TIMEFRAME</h3>
+<div class="value">5 MIN</div>
+</div>
+<div class="card">
+<h3>STRATEGY</h3>
+<div class="value green">EMA + RSI</div>
+</div>
+</div>
+
+<h2 class="section-title" id="signals">Trading Signals</h2>
+<div class="card">
+<table>
+<thead>
+<tr><th>PAIR</th><th>SIGNAL</th><th>ENTRY</th><th>STOP LOSS</th><th>TAKE PROFIT</th></tr>
+</thead>
+<tbody id="signalTable">
+<tr><td>BTC/USDT</td><td class="yellow">WAIT</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>XAU/USD</td><td class="yellow">WAIT</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>ETH/USDT</td><td class="yellow">WAIT</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="notice">
+<strong>Important:</strong> This is the first demo version. No live market data or verified trading signals are connected yet. Do not use these demo values for real-money trades. Trading involves risk.
+</div>
+
+<section id="about">
+<h2 class="section-title">About Mohsan AI</h2>
+<div class="card">
+<p style="color:#bdc9dc;line-height:1.8">
+Mohsan AI is a trading signals dashboard project. Its goal is to provide market analysis, entry information, stop loss and take profit levels through a clear and simple interface.
+</p>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Mohsan AI Trading Signals | Trading involves risk.</footer>
+</body>
+</html>
