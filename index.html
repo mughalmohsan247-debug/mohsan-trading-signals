@@ -148,7 +148,7 @@ async function updateMarkets() {
     );
 
     const data = await response.json();
-
+console.log("API DATA:", data);
     const ids = {
       "BTC/USD": "btc",
       "ETH/USD": "eth",
