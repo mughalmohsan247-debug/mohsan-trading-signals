@@ -218,7 +218,9 @@ if (signalElement) {
 }
 
 updateMarkets();
-setInterval(updateMarkets, 60000);
+setInterval(() => {
+  updateMarkets();
+}, 60000);
 </script>
 
 
