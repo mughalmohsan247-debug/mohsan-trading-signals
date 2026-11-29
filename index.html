@@ -190,44 +190,49 @@ console.log("API DATA:", data);
       "ETH/USD": "eth",
       "EUR/USD": "eur",
       "GBP/USD": "gbp"
-    };
+let buyCount = 0;
+let sellCount = 0;
+let waitCount = 0;
 
-    data.marketData.forEach(item => {
-      const prefix = ids[item.symbol];
-      if (!prefix) return;
+data.marketData.forEach(item => {
+  const prefix = ids[item.symbol];
+  if (!prefix) return;
 
-      const setValue = (id, value) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = value ?? "—";
-      };
+  const setValue = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value ?? "—";
+  };
 
-      setValue(prefix + "-price", item.entry);
-const signalElement = document.getElementById(prefix + "-signal");
-if (signalElement) {
+  setValue(prefix + "-price", item.entry);
+
+  const signalElement = document.getElementById(prefix + "-signal");
   const signal = item.signal || "WAIT";
-  signalElement.textContent = signal;
-  signalElement.className = "";
 
-  if (signal === "BUY") {
-    signalElement.classList.add("signal-buy");
-  } else if (signal === "SELL") {
-    signalElement.classList.add("signal-sell");
-  } else {
-    signalElement.classList.add("signal-wait");
+  if (signalElement) {
+    signalElement.textContent = signal;
+    signalElement.className = "";
+
+    if (signal === "BUY") {
+      signalElement.classList.add("signal-buy");
+    } else if (signal === "SELL") {
+      signalElement.classList.add("signal-sell");
+    } else {
+      signalElement.classList.add("signal-wait");
+    }
   }
-}
-      setValue(prefix + "-rsi", item.rsi);
 
-      setValue(
-        prefix + "-sl",
-        item.stopLoss
-      );
+  if (signal === "BUY") buyCount++;
+  else if (signal === "SELL") sellCount++;
+  else waitCount++;
 
-      setValue(
-        prefix + "-tp",
-        item.takeProfit
-      );
-    });
+  setValue(prefix + "-rsi", item.rsi);
+  setValue(prefix + "-sl", item.stopLoss);
+  setValue(prefix + "-tp", item.takeProfit);
+});
+
+document.getElementById("buy-count").textContent = buyCount;
+document.getElementById("sell-count").textContent = sellCount;
+document.getElementById("wait-count").textContent = waitCount;
 
   } catch (error) {
     console.error("Market update failed:", error);
