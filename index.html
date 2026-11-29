@@ -185,7 +185,20 @@ console.log("API DATA:", data);
       };
 
       setValue(prefix + "-price", item.entry);
-      setValue(prefix + "-signal", item.signal || "WAIT");
+const signalElement = document.getElementById(prefix + "-signal");
+if (signalElement) {
+  const signal = item.signal || "WAIT";
+  signalElement.textContent = signal;
+  signalElement.className = "";
+
+  if (signal === "BUY") {
+    signalElement.classList.add("signal-buy");
+  } else if (signal === "SELL") {
+    signalElement.classList.add("signal-sell");
+  } else {
+    signalElement.classList.add("signal-wait");
+  }
+}
       setValue(prefix + "-rsi", item.rsi);
 
       setValue(
