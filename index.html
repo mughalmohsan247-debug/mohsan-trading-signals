@@ -219,9 +219,24 @@ if (signalElement) {
 }
 
 updateMarkets();
+
+let secondsLeft = 60;
+
 setInterval(() => {
-  updateMarkets();
-}, 60000);
+  secondsLeft--;
+
+  if (secondsLeft <= 0) {
+    updateMarkets();
+    secondsLeft = 60;
+  }
+
+  const timer = document.getElementById("refresh-countdown");
+
+  if (timer) {
+    timer.textContent = "Next update in: " + secondsLeft + "s";
+  }
+}, 1000);
+</script>
 </script>
 
 
