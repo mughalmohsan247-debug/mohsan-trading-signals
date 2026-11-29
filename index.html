@@ -283,6 +283,7 @@ data.marketData.forEach(item => {
   else waitCount++;
 
   setValue(prefix + "-rsi", item.rsi);
+  setValue(prefix + "-macd", item.macd);
   setValue(prefix + "-sl", item.stopLoss);
   setValue(prefix + "-tp", item.takeProfit);
 });
