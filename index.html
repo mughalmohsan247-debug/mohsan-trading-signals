@@ -125,12 +125,14 @@ Mohsan AI is a trading signals dashboard project. Its goal is to provide market 
 
 <footer>© 2026 Mohsan AI Trading Signals | Trading involves risk.</footer>
 
+
 <script>
 async function updateMarkets() {
   try {
     const response = await fetch(
       "https://wandering-boat-419a.mughalmohsan247.workers.dev/"
     );
+
     const data = await response.json();
 
     const ids = {
@@ -144,15 +146,26 @@ async function updateMarkets() {
       const prefix = ids[item.symbol];
       if (!prefix) return;
 
-      document.getElementById(prefix + "-price").textContent =
-        item.price ?? "Unavailable";
+      const setValue = (id, value) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value ?? "—";
+      };
 
-      document.getElementById(prefix + "-signal").textContent =
-        item.signal || "WAIT";
+      setValue(prefix + "-price", item.entry);
+      setValue(prefix + "-signal", item.signal || "WAIT");
+      setValue(prefix + "-rsi", item.rsi);
 
-      document.getElementById(prefix + "-rsi").textContent =
-        item.rsi ?? "—";
+      setValue(
+        prefix + "-sl",
+        item.stopLoss
+      );
+
+      setValue(
+        prefix + "-tp",
+        item.takeProfit
+      );
     });
+
   } catch (error) {
     console.error("Market update failed:", error);
   }
@@ -161,6 +174,7 @@ async function updateMarkets() {
 updateMarkets();
 setInterval(updateMarkets, 60000);
 </script>
+
 
 </body>
 </html>
